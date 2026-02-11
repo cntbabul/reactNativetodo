@@ -1,10 +1,12 @@
 import useTheme from "@/hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const TabsLayout = () => {
     const { colors } = useTheme();
+    const insets = useSafeAreaInsets();
+
     return (
         <Tabs screenOptions={{
             tabBarActiveTintColor: colors.primary,
@@ -13,8 +15,8 @@ const TabsLayout = () => {
                 backgroundColor: colors.bg,
                 borderTopWidth: 1,
                 borderTopColor: colors.border,
-                height: 100,
-                paddingBottom: 30,
+                height: 70 + (insets.bottom || 20),
+                paddingBottom: insets.bottom || 20,
                 paddingTop: 10
             },
             tabBarLabelStyle: {
@@ -23,12 +25,7 @@ const TabsLayout = () => {
             },
             headerShown: false,
         }}>
-            <Tabs.Screen
-                name='profile'
-                options={{
-                    title: 'Profile',
-                    tabBarIcon: ({ color, size }) => <Ionicons name='person-outline' size={size} color={color} />
-                }} />
+
             <Tabs.Screen
                 name='index'
                 options={{

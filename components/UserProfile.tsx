@@ -19,7 +19,7 @@ const UserProfile = () => {
                 { text: "Cancel", style: "cancel" },
                 {
                     text: "Sign Out",
-                    style: "destructive",
+                    style: "destructive", // Note: Red color only shows on iOS
                     onPress: async () => {
                         await signOut();
                     }
@@ -32,12 +32,12 @@ const UserProfile = () => {
 
     return (
         <LinearGradient colors={colors.gradients.surface} style={settingsStyles.section}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 20 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Image
                     source={{ uri: user.imageUrl }}
                     style={{ width: 60, height: 60, borderRadius: 30, marginRight: 16 }}
                 />
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, marginRight: 12 }}>
                     <Text style={{ fontSize: 20, fontWeight: '700', color: colors.text }}>
                         {user.fullName || "User"}
                     </Text>
@@ -45,21 +45,16 @@ const UserProfile = () => {
                         {user.primaryEmailAddress?.emailAddress}
                     </Text>
                 </View>
-            </View>
 
-            <TouchableOpacity
-                style={[settingsStyles.actionButton, { borderBottomWidth: 0 }]}
-                onPress={handleSignOut}
-                activeOpacity={0.7}
-            >
-                <View style={settingsStyles.actionLeft}>
-                    <LinearGradient colors={colors.gradients.danger} style={settingsStyles.actionIcon}>
-                        <Ionicons name="log-out-outline" size={18} color="#ffffff" />
+                <TouchableOpacity
+                    onPress={handleSignOut}
+                    activeOpacity={0.7}
+                >
+                    <LinearGradient colors={colors.gradients.danger} style={[settingsStyles.actionIcon, { marginRight: 0 }]}>
+                        <Ionicons name="log-out-outline" size={20} color="#ffffff" />
                     </LinearGradient>
-                    <Text style={settingsStyles.actionTextDanger}>Sign Out</Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-            </TouchableOpacity>
+                </TouchableOpacity>
+            </View>
         </LinearGradient>
     )
 }

@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useMutation } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
-import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 
 type TodoItemProps = {
@@ -100,7 +100,10 @@ export default function TodoItem({ item, onToggle, onDelete }: TodoItemProps) {
                     </LinearGradient>
                 </TouchableOpacity>
                 {editingId ? (
-                    <View style={homeStyles.editContainer}>
+                    <KeyboardAvoidingView
+                        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                        style={homeStyles.editContainer}
+                    >
                         <TextInput
                             style={homeStyles.editInput}
                             value={editText}
@@ -125,7 +128,7 @@ export default function TodoItem({ item, onToggle, onDelete }: TodoItemProps) {
                                 </LinearGradient>
                             </TouchableOpacity>
                         </View>
-                    </View>
+                    </KeyboardAvoidingView>
                 ) : (<View style={homeStyles.todoTextContainer}>
                     <Text style={[styles.todoText, item.isCompleted && { textDecorationLine: "line-through", color: colors.textMuted, opacity: 0.6 }]}>{item.text}</Text>
                     <View style={homeStyles.todoActions}>
