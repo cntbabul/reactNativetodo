@@ -2,10 +2,10 @@ import { createSettingsStyles } from "@/assets/styles/settings.styles";
 import DangerZone from "@/components/DangerZone";
 import Preferences from "@/components/Preferences";
 import ProgressStatus from "@/components/ProgressStatus";
+import UserProfile from "@/components/UserProfile";
 import useTheme from "@/hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -19,7 +19,8 @@ const SettingScreen = () => {
 
     return (
         <LinearGradient colors={colors.gradients.background} style={settingStyles.container}>
-            <SafeAreaView style={settingStyles.safeArea}>
+            <SafeAreaView style={settingStyles.safeArea} edges={['top', 'left', 'right']}>
+
                 {/* header  */}
                 <View style={settingStyles.header}>
                     <View style={settingStyles.titleContainer}>
@@ -34,6 +35,7 @@ const SettingScreen = () => {
                     <ProgressStatus />
                     <Preferences />
                     <DangerZone />
+                    <UserProfile />
                 </ScrollView>
             </SafeAreaView>
         </LinearGradient>

@@ -66,7 +66,7 @@ export default function Index() {
       style={{ flex: 1 }}
     >
       <StatusBar barStyle={colors.statusBarStyle} />
-      <SafeAreaView style={homeStyles.safeArea}>
+      <SafeAreaView style={homeStyles.safeArea} edges={['top', 'left', 'right']}>
         <Header />
         <TodoInput />
 
